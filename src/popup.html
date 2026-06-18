@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LeetSync Coach</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>LeetSync Coach</h1>
+          <p>Contest calendar + prep plan</p>
+        </div>
+        <span class="badge">Free MVP</span>
+      </header>
+
+      <section class="section">
+        <label>
+          LeetCode username
+          <input id="leetcodeUsername" type="text" placeholder="your_username">
+        </label>
+
+        <label>
+          Skill level
+          <select id="skillLevel">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </label>
+
+        <label>
+          Weak topics
+          <input id="weakTopics" type="text" placeholder="dynamic programming, graphs">
+        </label>
+      </section>
+
+      <section class="section grid">
+        <label class="check">
+          <input id="weeklyEnabled" type="checkbox">
+          Weekly
+        </label>
+        <label class="check">
+          <input id="biweeklyEnabled" type="checkbox">
+          Biweekly
+        </label>
+        <label class="check">
+          <input id="autoSyncEnabled" type="checkbox">
+          Auto-sync
+        </label>
+        <label class="check">
+          <input id="createPrepBlocks" type="checkbox" checked>
+          Prep blocks
+        </label>
+      </section>
+
+      <section class="section">
+        <label class="check inline">
+          <input id="useGemini" type="checkbox">
+          Use Gemini coach
+        </label>
+
+        <label>
+          Gemini API key
+          <input id="geminiApiKey" type="password" placeholder="Optional, stored locally">
+        </label>
+      </section>
+
+      <section class="actions">
+        <button id="saveButton" type="button" class="secondary">Save</button>
+        <button id="previewButton" type="button" class="secondary">Preview plan</button>
+        <button id="syncButton" type="button">Sync calendar</button>
+        <button id="resetSyncButton" type="button" class="danger">Reset sync memory</button>
+      </section>
+
+      <section class="status">
+        <p id="statusText">Ready.</p>
+      </section>
+
+      <section class="plan" id="planPanel" hidden>
+        <h2 id="planTitle"></h2>
+        <pre id="planText"></pre>
+      </section>
+
+      <section class="results" id="resultPanel" hidden>
+        <h2>Sync Results</h2>
+        <div id="resultList"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
